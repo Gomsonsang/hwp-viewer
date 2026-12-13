@@ -1,1 +1,11 @@
-const CACHE='hwp-viewer-0.9-preview-1';const ASSETS=['./','./index.html','./engine.js','./app.js','./style.css','./manifest.webmanifest','./icon-192.png','./icon-512.png'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('hwp-viewer-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.open(CACHE).then(async c=>{const hit=await c.match(e.request);if(hit)return hit;if(e.request.mode==='navigate')return await c.match('./index.html');return fetch(e.request)}))});
+const CACHE='hwp-viewer-0.9.1';
+const BASE=self.registration.scope;
+const FILES=['index.html','engine.js','app.js','style.css','manifest.webmanifest','icon-192.png','icon-512.png'];
+const url=f=>new URL(f,BASE).href;
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ for(const f of FILES){const u=url(f);const r=await fetch(u,{cache:'reload'});if(!r.ok)throw Error(f+': '+r.status);await cache.put(u,r);}
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('hwp-viewer-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
+self.addEventListener('fetch',event=>{const r=event.request;if(r.method!=='GET'||!r.url.startsWith(BASE))return;event.respondWith((async()=>{const c=await caches.open(CACHE);if(r.mode==='navigate'){const hit=await c.match(url('index.html'));if(hit)return hit;}const hit=await c.match(r,{ignoreSearch:true});return hit||fetch(r);})());});
