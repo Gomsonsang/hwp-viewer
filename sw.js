@@ -1,9 +1,9 @@
-const VERSION='0101', CACHE='hwp-viewer-0101-offline';
+const VERSION='0102', CACHE='hwp-viewer-0102-offline';
 const scope=self.registration.scope;
-const paths=['index.html','viewer-0101.js','viewer-010.css','manifest-0101.webmanifest','icon-192.png','icon-512.png','vendor/rhwp.js','vendor/rhwp_bg.wasm'];
+const paths=['index.html','viewer-0102.js','viewer-0102.css','manifest-0102.webmanifest','icon-192.png','icon-512.png','vendor/rhwp.js','vendor/rhwp_bg.wasm'];
 const urls=paths.map(p=>new URL(p,scope).href);
 async function announce(data){for(const c of await self.clients.matchAll({includeUncontrolled:true,type:'window'}))if(c.url.startsWith(scope))c.postMessage({version:VERSION,...data})}
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);let done=0;for(const u of urls){try{await announce({done,total:urls.length,file:paths[done]});const r=await fetch(u,{cache:'reload'});if(!r.ok||r.redirected)throw Error('HTTP '+r.status+' '+u);if((u.endsWith('.wasm')||u.endsWith('.js'))&&(r.headers.get('content-type')||'').includes('text/html'))throw Error('HTML returned instead of engine');await c.put(u,r);done++;}catch(err){await announce({error:String(err),file:u});throw err}}await announce({done,total:urls.length,file:'완료'});await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET'||!req.url.startsWith(scope))return;const u=new URL(req.url);if(req.mode==='navigate'&&(u.pathname===new URL(scope).pathname||u.pathname===new URL(urls[0]).pathname)){e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(urls[0])||fetch(req)})());return}if(urls.includes(u.href)){e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(u.href)||fetch(req)})())}});
-self.addEventListener('message',e=>{if(e.data?.type!=='CHECK0101')return;e.waitUntil((async()=>{const c=await caches.open(CACHE);const missing=[];for(const u of urls)if(!await c.match(u))missing.push(u);e.ports[0]?.postMessage({version:VERSION,ok:!missing.length,missing,count:urls.length})})())});
+self.addEventListener('message',e=>{if(e.data?.type!=='CHECK0102')return;e.waitUntil((async()=>{const c=await caches.open(CACHE);const missing=[];for(const u of urls)if(!await c.match(u))missing.push(u);e.ports[0]?.postMessage({version:VERSION,ok:!missing.length,missing,count:urls.length})})())});

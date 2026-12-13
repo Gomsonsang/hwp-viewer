@@ -1,1 +1,1 @@
-v0.10.1 patch: copy these files into existing deployed repository root, preserving vendor/ and existing CSS/icons. Commit and push. Use Safari Add to Home Screen (not Add Bookmark). Open home screen app online, press offline check, wait for 8/8 and engine ready. If failed copy diagnostics. Do not delete working v0.10 engine. Real iPad offline test pending. Old worker may require one-time site data reset.
+v0.10.2: 기존 vendor 및 아이콘 유지. 모든 패치 파일 덮어쓰기. 글꼴 추가는 사용권 있는 로컬 TTF/OTF/TTC 파일을 선택. 문서를 다시 열어 레이아웃 재계산. 오프라인 저장 및 실기기 테스트 필요. 연속 스크롤, 지연 렌더링. 글꼴 라이선스 준수. 기존 엔진 변경 없음.
