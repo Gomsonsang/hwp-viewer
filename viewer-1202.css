@@ -1,0 +1,72 @@
+*{box-sizing:border-box}body{margin:0;background:#dce2e8;font:15px -apple-system,BlinkMacSystemFont,sans-serif;color:#243b53;height:100vh;height:100dvh;display:flex;flex-direction:column}header,nav{display:flex;align-items:center;gap:8px;padding:10px;flex-wrap:wrap}header{background:#243b53;color:white;justify-content:space-between}nav{background:white}button,.button,input{font:inherit;padding:9px;border:1px solid #c2cbd6;border-radius:6px;background:white;color:#243b53}button,.button{cursor:pointer}.button{background:#2459a6;color:white}#page{width:65px}#status{padding:8px;background:#fff4d5;overflow-wrap:anywhere}main{display:flex;flex:1;min-height:0}aside{width:100px;overflow:auto;background:#f5f7fa;padding:8px}aside button{display:block;width:100%;margin-bottom:5px}aside .active{background:#dbeafe}#viewport{flex:1;overflow:auto;padding:14px}#paper{margin:auto;background:white;min-height:120px;padding:12px}#paper svg{display:block;width:100%;height:auto} @media(max-width:600px){aside{width:65px}nav{gap:4px;padding:5px}button,.button{padding:6px}}@media print{header,nav,aside,#status,body,main,#viewport{display:block;height:auto;overflow:visible;background:white;padding:0}#paper{width:100%!important;padding:0}.printpage{break-after:page}.printpage:last-child{break-after:auto}@page{margin:0}}
+
+#paper{background:transparent;padding:0;display:flex;flex-direction:column;gap:14px}.page-slot{background:white;width:100%;flex:none;box-shadow:0 1px 5px #0002;overflow:hidden;scroll-margin-top:0;min-height:1px}.page-slot svg{width:100%;height:auto}#fontstatus{font-size:12px}#viewport{overflow-anchor:none;overscroll-behavior:contain}@media print{#paper{display:block;gap:0}.printpage{box-shadow:none}}
+#viewport{touch-action:pan-x pan-y;min-width:0;-webkit-overflow-scrolling:touch}#paper{flex-shrink:0}
+
+#paper{display:grid;align-items:start;align-content:start;grid-template-columns:minmax(0,1fr);margin:0 auto} .page-slot canvas,.printpage canvas{display:block;width:100%;height:auto} #viewmode{font:inherit;padding:8px;border:1px solid #c2cbd6;border-radius:6px;background:white;color:#243b53} @media print{header,nav,aside,#status{display:none!important}#paper{display:block!important}.printpage{break-after:page}}
+
+/* v1.2.2: compact, collapsible page list; flush spreads */
+#pages{width:60px;flex:0 0 60px;padding:4px;min-width:0}
+#pages button{padding:6px 2px;font-size:13px;white-space:nowrap}
+#pages[hidden]{display:none!important}
+#paper.two-page{column-gap:0;row-gap:14px}
+#paper.two-page .page-slot{box-shadow:none}
+@media(max-width:600px){#pages{width:39px;flex-basis:39px;padding:2px}#pages button{font-size:11px;padding:6px 0}}
+@media print{#pages{display:none!important}#paper.two-page{display:block!important;gap:0}}
+
+/* In-app full screen: avoid relying on the iPad Fullscreen API. */
+#exitfocus[hidden]{display:none!important}
+#exitfocus{position:fixed;z-index:100;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));min-height:44px;padding:8px 12px;background:#243b53e8;color:white;border:1px solid #ffffff99;border-radius:8px;box-shadow:0 2px 8px #0003;font-size:13px}
+body.focus-mode header,body.focus-mode nav,body.focus-mode #status,body.focus-mode #pages{display:none!important}
+body.focus-mode #viewport{padding:0}
+@media print{#exitfocus{display:none!important}}
+
+/* Solid app chrome; OS/browser chrome remains controlled by the platform. */
+html{background:#243b53;overscroll-behavior:none}
+header,nav,#status{opacity:1;filter:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+header{background:#243b53}nav{background:#fff}#exitfocus{background:#243b53}
+#openfile:disabled{opacity:.55;cursor:default}
+
+/* Annotation layer follows the rendered page exactly, at every zoom level. */
+/* Right-hand tool rail, independent scrolling and no document overlap. */
+body{--ink-rail:50px}
+#inkbar{display:flex;flex-direction:column;align-items:stretch;flex:0 0 var(--ink-rail);width:var(--ink-rail);min-width:0;min-height:0;gap:3px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:3px 2px;background:#f8fafc;border-left:1px solid #cbd5e1;scrollbar-width:none}
+#inkbar::-webkit-scrollbar{display:none}
+#inkbar>*{flex-shrink:0}
+#viewport{min-width:0}
+#inkbar [hidden],#inkbar[hidden],#focusink[hidden],#inkpopup[hidden],#inkpopup [hidden]{display:none!important}
+.inkgroup{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding-bottom:4px;border-bottom:1px solid #dce2e8}
+#inkbar button,#inkbar .inkfinger,#inkcolor{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;min-width:0;min-height:40px;padding:2px 0;font-size:12px;line-height:1.15;border:1px solid #c2cbd6;border-radius:6px;background:white;color:#243b53;overflow:hidden}
+#inkbar button:not(.inkicon){display:block}
+#inkbar button.inkicon,#inkbar .inkfinger,#inkcolor{height:42px;padding:0}
+#inkbar svg{display:block;width:23px;height:23px;flex:none}
+#inkbar #inkclose{background:#e8eef5}
+#inkbar button[aria-pressed=true],#inkbar button[aria-expanded=true]{background:#2459a6;border-color:#2459a6;color:white}
+#inkbar button:disabled,#inkcolor:disabled{opacity:.45;cursor:default}
+#inkbar .inkfinger{position:relative;cursor:pointer}
+#inkfinger{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}
+#inkbar .inkfinger:has(input:checked){background:#2459a6;border-color:#2459a6;color:white}
+#inkbar .inkfinger:focus-within{outline:2px solid #2459a6;outline-offset:-2px}
+#inkcolor{appearance:none;-webkit-appearance:none;background:white;cursor:pointer;padding:7px}
+#inkcolor::-webkit-color-swatch-wrapper{padding:0}
+#inkcolor::-webkit-color-swatch{border:1px solid #0002;border-radius:50%}
+#inkcolor::-moz-color-swatch{border:1px solid #0002;border-radius:50%}
+#inkbar #inkdownload{background:#2459a6;color:white;border-color:#2459a6}
+#inkbar #inkstatusbutton{font-size:11px;min-height:32px;line-height:1.2;white-space:pre-line}
+#inkbar #inkstatusbutton[data-state=ok]{color:#167044}
+#inkbar #inkstatusbutton[data-state=error]{background:#ffebeb;color:#a31c24;border-color:#e7a3a8}
+#inkpopup{position:fixed;z-index:120;width:216px;max-width:calc(100vw - 64px);padding:12px;background:#fff;border:1px solid #c2cbd6;border-radius:10px;box-shadow:0 6px 22px #243b5326;color:#243b53;touch-action:auto}
+#inkpopup label{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:7px}
+#inkpopup output{font-size:13px;font-variant-numeric:tabular-nums}
+#inkpopup input[type=range]{display:block;width:100%;height:34px;margin:0;padding:0;accent-color:#2459a6;touch-action:pan-y}
+#inkstatusmessage{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.inksr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page-slot,.printpage{position:relative}
+#paper svg.inklayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;user-select:none;-webkit-user-select:none;mix-blend-mode:normal}
+#paper.inking svg.inklayer{pointer-events:auto;touch-action:none;cursor:crosshair}
+#paper.inking .page-slot{touch-action:none;user-select:none;-webkit-user-select:none}
+#focusink{position:fixed;z-index:101;top:calc(8px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px));min-height:44px;background:#243b53;color:white;border-radius:8px;padding:8px 14px}
+body.focus-mode.ink-rail-open #exitfocus{right:calc(var(--ink-rail) + 8px + env(safe-area-inset-right,0px))}
+
+
+@media print{#inkbar,#focusink,#inkpopup{display:none!important}#paper svg.inklayer{pointer-events:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
